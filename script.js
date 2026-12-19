@@ -70,6 +70,24 @@ if (form) {
   });
 }
 
+const globalLoader = document.getElementById('global-loader');
+let loaderStarted = 0;
+let loaderMinimum = 500;
+let loaderHideTimer;
+function setLoader(visible, force = false, minimum = 500) {
+  if (!globalLoader) return;
+  clearTimeout(loaderHideTimer);
+  if (visible) {
+    loaderStarted = Date.now();
+    loaderMinimum = minimum;
+    globalLoader.classList.add('is-visible');
+  } else if (globalLoader.classList.contains('is-visible')) {
+    const remaining = force ? 0 : Math.max(0, loaderMinimum - (Date.now() - loaderStarted));
+    if (remaining) loaderHideTimer = setTimeout(() => globalLoader.classList.remove('is-visible'), remaining);
+    else globalLoader.classList.remove('is-visible');
+  }
+}
+
 const panelContainer = document.querySelector('[data-tab-panels]');
 if (panelContainer) {
   const tabList = document.querySelector('.tab-list');
@@ -95,26 +113,13 @@ if (panelContainer) {
     panel.tabIndex = 0;
   });
 
-  panelContainer.addEventListener('animationend', (event) => {
-    if (event.target === panelContainer && event.animationName === 'body-tab-cue') {
-      panelContainer.classList.remove('tab-loading');
-      panelContainer.removeAttribute('inert');
-      panelContainer.removeAttribute('aria-busy');
-    }
-  });
-
   function show(name, animate = true) {
-    if (pendingTab === name || (current === name && !pendingTab && panelContainer.classList.contains('tab-loading'))) return;
+    if (pendingTab === name) return;
     clearTimeout(transitionTimer);
-    panelContainer.classList.remove('tab-loading');
-    panelContainer.removeAttribute('inert');
-    panelContainer.removeAttribute('aria-busy');
+    setLoader(false);
     pendingTab = null;
     if (animate && current !== null && current !== name && !reducedMotion.matches) {
-      void panelContainer.offsetWidth;
-      panelContainer.classList.add('tab-loading');
-      panelContainer.setAttribute('inert', '');
-      panelContainer.setAttribute('aria-busy', 'true');
+      setLoader(true, false, 300);
     }
     const previous = panels.find((panel) => !panel.hidden && panel.dataset.panel === current);
     panels.forEach((panel) => panel.classList.remove('is-leaving'));
@@ -127,6 +132,7 @@ if (panelContainer) {
       });
       current = name;
       pendingTab = null;
+      setLoader(false);
     };
     if (animate && previous && current !== name && !reducedMotion.matches) {
       previous.classList.add('is-leaving');
@@ -163,25 +169,22 @@ if (panelContainer) {
   show(fromHash(), false);
 }
 
-// Do not delay navigation: show a small indicator only if it remains pending.
-const navigationProgress = document.querySelector('.navigation-progress');
-if (navigationProgress) {
-  let progressTimer;
-  let clearTimer;
-  function clearProgress() {
-    clearTimeout(progressTimer);
-    clearTimeout(clearTimer);
-    navigationProgress.hidden = true;
+// Show the shared loader while a same-site page navigation is pending.
+if (globalLoader) {
+  let navigationTimeout;
+  function clearNavigationLoader() {
+    clearTimeout(navigationTimeout);
+    setLoader(false, true);
   }
   document.addEventListener('click', (event) => {
     const link = event.target.closest('a[href]');
     if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target || link.hasAttribute('download')) return;
     const destination = new URL(link.href, location.href);
     if (destination.origin !== location.origin || destination.pathname === location.pathname || !['/', '/contact/'].includes(destination.pathname)) return;
-    clearProgress();
-    progressTimer = setTimeout(() => { navigationProgress.hidden = false; }, 250);
-    clearTimer = setTimeout(clearProgress, 12000);
+    clearNavigationLoader();
+    setLoader(true);
+    navigationTimeout = setTimeout(clearNavigationLoader, 10000);
   });
-  window.addEventListener('pageshow', clearProgress);
-  window.addEventListener('pagehide', clearProgress);
+  window.addEventListener('pagehide', clearNavigationLoader);
+  window.addEventListener('pageshow', clearNavigationLoader);
 }
