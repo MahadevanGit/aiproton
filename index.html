@@ -7,40 +7,61 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="light dark">
 
-  <link rel="stylesheet" href="style.css">
+  <script src="/theme.js"></script>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=aip">
+  <link rel="alternate icon" href="/favicon.ico?v=aip">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=aip">
+  <link rel="stylesheet" href="/style.css?v=center-tab-cue">
 </head>
 
 <body>
+  <header class="site-header"><div class="header-inner"><a class="brand" href="/"><img class="brand-logo" src="/favicon.svg?v=aip" alt="" width="40" height="40"><span class="brand-name">AI PROTON <span>PTE. LTD.</span></span></a><nav aria-label="Main navigation"><span class="tab-list" aria-label="Homepage sections"><a href="/#about" data-tab="about">About</a><a href="/#services" data-tab="services">Services</a><a href="/#products" data-tab="products">Products</a></span><a href="/contact/">Contact</a></nav><span class="navigation-progress" aria-hidden="true" hidden></span><fieldset class="theme-picker" aria-label="Color theme"><legend class="sr-only">Color theme</legend><label><input type="radio" name="theme" value="light"><span>Light</span></label><label><input type="radio" name="theme" value="dark"><span>Dark</span></label><label><input type="radio" name="theme" value="auto"><span>Auto</span></label></fieldset></div></header>
   <div class="container">
-    <main class="card">
-      <h1>AI PROTON PTE. LTD.</h1>
-
-      <div class="subtitle">
-        Software Consultancy & Product Development
-      </div>
-
+    <main class="card" data-tab-panels>
+      <section class="tab-panel" data-panel="about">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="status-dot"></span> AI PROTON PTE. LTD.</p>
+            <h1>Engineering software<br>for what comes next<span class="accent">.</span></h1>
+            <p class="hero-intro">AI PROTON PTE. LTD. is a Singapore-based software consultancy and product development company focused on creating practical digital solutions.</p><p class="hero-intro about-secondary">We work across software engineering, application development, and digital product development, with an emphasis on thoughtful design, reliability, and maintainability.</p>
+            <a class="primary-link" href="/contact/">Contact us <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-visual" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit-core"><span>✦</span></div><div class="orbit-label">IDEAS <span>→</span> SOFTWARE</div></div>
+        </div>
+        <div class="about-content">
+          <section class="about-section"><p class="eyebrow">WHAT WE DO</p><h2>From ideas to useful software.</h2><p>We offer software consultancy and product development, helping turn ideas into practical digital products.</p></section>
+          <section class="about-section"><p class="eyebrow">OUR APPROACH</p><h2>Thoughtful at every step.</h2><div class="approach-grid"><article class="approach-card"><span>01</span><h3>Understand</h3><p>Explore the problem, requirements, and intended outcomes.</p></article><article class="approach-card"><span>02</span><h3>Build</h3><p>Develop practical solutions using appropriate technologies.</p></article><article class="approach-card"><span>03</span><h3>Improve</h3><p>Refine software through testing, feedback, and iteration.</p></article></div></section>
+          <section class="about-section about-product"><div><p class="eyebrow">OUR PRODUCTS</p><h2>Built for everyday use.</h2><p>SG Lottery Monitor is an example of our product development work, bringing Singapore lottery results and information together.</p></div><a href="/#products" data-tab-target="products" class="about-product-link">Explore our product <span aria-hidden="true">→</span></a></section>
+        </div>
+        <div class="company-strip"><div><span class="strip-label">REGISTERED ADDRESS</span><p>812A Choa Chu Kang Avenue 7<br>#19-679, Singapore 681812</p></div><div><span class="strip-label">CONTACT</span><p><a href="mailto:admin@aiproton.net">admin@aiproton.net ↗</a></p></div><div class="strip-end">SOFTWARE CONSULTANCY<br>&amp; PRODUCT DEVELOPMENT</div></div>
+      </section>
+      <section class="tab-panel" data-panel="services">
+        <div class="panel-heading"><p class="eyebrow"><span class="status-dot"></span> WHAT WE DO</p><h1>Ideas into<br>useful software<span class="accent">.</span></h1><p>We work on software consultancy and product development, helping turn ideas into useful digital products.</p></div>
+        <div class="service-grid"><article class="service-card"><span class="service-icon" aria-hidden="true">⌘</span><span class="service-number">01 / CONSULTANCY</span><h2>Software consultancy</h2><p>Working with you on software ideas and the decisions that shape them.</p></article><article class="service-card"><span class="service-icon" aria-hidden="true">◇</span><span class="service-number">02 / DEVELOPMENT</span><h2>Product development</h2><p>Developing useful digital products from ideas.</p></article></div>
+      </section>
+      <section class="tab-panel" data-panel="products">
       <div class="section">
-        <div class="label">Our Products</div>
+        <p class="eyebrow"><span class="status-dot"></span> OUR PRODUCTS</p><h1 class="products-heading">Built with purpose<span class="accent">.</span></h1><p class="products-intro">Explore our independent app for Singapore lottery results and information.</p>
 
         <div class="product">
           <div class="product-header">
             <img
               src="https://raw.githubusercontent.com/MahadevanGit/sg-lottery-monitor-web/main/4DMon_005_padded_android.jpeg"
-              alt="App Icon"
+              alt="SG Lottery Monitor app icon"
               class="product-icon" />
-            <div class="product-title">SG 4D•TOTO Monitor</div>
+            <div class="product-title">SG Lottery Monitor</div>
           </div>
 
           <div class="value">
-            <strong>Singapore 4D•TOTO Results & Insights</strong><br>
-            An independent app providing 4D•TOTO draw results, statistics,
-            and number insights for Singapore users.
+            <strong>Singapore 4D, TOTO &amp; Singapore Sweep Results</strong><br>
+            SG Lottery Monitor is an independent Singapore lottery results and information app providing 4D, TOTO, and Singapore Sweep draw results, historical results, statistics, and number insights.
+            <p>The app helps users conveniently access lottery results and related information in one place.</p>
           </div>
 
           <div class="value" style="margin-top: 10px;">
             Product website:
             <a href="https://sglotterymonitor.aiproton.net" target="_blank" rel="noopener">
-              SgLotteryMonitor
+              SG Lottery Monitor
             </a><br>
             <span style="color: var(--muted); font-size: 14px;">
               (Privacy policy and support information are available on the product website)
@@ -49,36 +70,20 @@
 
           <div class="disclaimer">
             <strong>Disclaimer:</strong><br>
-            SG 4D•TOTO Monitor is an independent service and is not affiliated with
-            or endorsed by Singapore Pools. All results and insights are
-            provided for informational purposes only.
+            SG Lottery Monitor is an independent information service and is not affiliated with, sponsored by, or endorsed by Singapore Pools.
+            <p>Lottery results, statistics, and number insights are provided for informational purposes only. Users should verify official results with Singapore Pools.</p>
           </div>
         </div>
       </div>
 
-      <div class="section">
-        <div class="label">Registered Address</div>
-        <div class="value">
-          812A Choa Chu Kang Avenue 7<br>
-          #19-679<br>
-          Singapore 681812
-        </div>
-      </div>
+      </section>
 
-      <div class="section">
-        <div class="label">Contact</div>
-        <div class="value">
-          <a href="mailto:admin@aiproton.net">admin@aiproton.net</a>
-        </div>
-      </div>
 
-      <footer>
-        © 26 Feb 2018 – <span id="year"></span> AI PROTON PTE. LTD.
-      </footer>
     </main>
   </div>
 
-  <script src="script.js"></script>
+  <footer class="site-footer"><div class="footer-inner"><div><strong>AI PROTON PTE. LTD.</strong><br><a href="mailto:admin@aiproton.net">admin@aiproton.net</a></div><nav aria-label="Footer navigation"><a href="/#about">About</a><a href="/#services">Services</a><a href="/#products">Products</a><a href="/contact/">Contact</a></nav><p>© 26 Feb 2018 – <span data-year></span> AI PROTON PTE. LTD.</p></div></footer>
+  <script src="/script.js?v=center-tab-cue2"></script>
 </body>
 
 </html>
