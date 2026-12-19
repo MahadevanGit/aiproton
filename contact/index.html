@@ -6,14 +6,27 @@
   <meta name="color-scheme" content="light dark">
   <meta name="description" content="Contact AI PROTON PTE. LTD. about software consultancy and product development.">
   <title>Contact Us | AI PROTON PTE. LTD.</title>
+  <script>
+    (() => {
+      const started = Date.now();
+      let timer;
+      const clear = () => { clearTimeout(timer); document.documentElement.classList.remove('page-initializing'); };
+      const ready = () => { clearTimeout(timer); timer = setTimeout(clear, Math.max(0, 500 - (Date.now() - started))); };
+      document.documentElement.classList.add('page-initializing');
+      document.addEventListener('DOMContentLoaded', ready, { once: true });
+      window.addEventListener('pageshow', (event) => { if (event.persisted) clear(); else ready(); });
+      window.addEventListener('pagehide', clear);
+    })();
+  </script>
   <script src="/theme.js"></script>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=aip">
   <link rel="alternate icon" href="/favicon.ico?v=aip">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=aip">
-  <link rel="stylesheet" href="/style.css?v=aip-about2">
+  <link rel="stylesheet" href="/style.css?v=glass-illustrations">
 </head>
 <body>
-  <header class="site-header"><div class="header-inner"><a class="brand" href="/"><img class="brand-logo" src="/favicon.svg?v=aip" alt="" width="40" height="40"><span class="brand-name">AI PROTON <span>PTE. LTD.</span></span></a><nav aria-label="Main navigation"><a href="/#about">About</a><a href="/#services">Services</a><a href="/#products">Products</a><a href="/contact/" aria-current="page">Contact</a></nav><span class="navigation-progress" aria-hidden="true" hidden></span><fieldset class="theme-picker" aria-label="Color theme"><legend class="sr-only">Color theme</legend><label><input type="radio" name="theme" value="light"><span>Light</span></label><label><input type="radio" name="theme" value="dark"><span>Dark</span></label><label><input type="radio" name="theme" value="auto"><span>Auto</span></label></fieldset></div></header>
+  <div class="global-loader" id="global-loader" aria-hidden="true"><span class="global-loader-spinner"></span></div>
+  <header class="site-header"><div class="header-inner"><a class="brand" href="/"><img class="brand-logo" src="/favicon.svg?v=aip" alt="" width="40" height="40"><span class="brand-name">AI PROTON <span>PTE. LTD.</span></span></a><nav aria-label="Main navigation"><a href="/#about">About</a><a href="/#services">Services</a><a href="/#products">Products</a><a href="/contact/" aria-current="page">Contact</a></nav><fieldset class="theme-picker" aria-label="Color theme"><legend class="sr-only">Color theme</legend><label><input type="radio" name="theme" value="light"><span>Light</span></label><label><input type="radio" name="theme" value="dark"><span>Dark</span></label><label><input type="radio" name="theme" value="auto"><span>Auto</span></label></fieldset></div></header>
   <main class="contact-layout">
     <section class="contact-intro" aria-labelledby="contact-title">
       <p class="eyebrow">GET IN TOUCH</p>
@@ -54,6 +67,6 @@
     <span class="snackbar-message" role="status" aria-live="polite" aria-atomic="true"></span>
     <button class="snackbar-close" type="button" aria-label="Dismiss notification">×</button>
   </div>
-  <script src="/script.js?v=aip-about"></script>
+  <script src="/script.js?v=glass-illustrations"></script>
 </body>
 </html>

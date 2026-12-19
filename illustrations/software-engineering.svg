@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 280" fill="none">
+  <defs>
+    <linearGradient id="accent" x1="100" y1="35" x2="320" y2="185" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F15B9D"/><stop offset="1" stop-color="#974BFA"/>
+    </linearGradient>
+    <radialGradient id="glow"><stop stop-color="#F15B9D" stop-opacity=".13"/><stop offset="1" stop-color="#F15B9D" stop-opacity="0"/></radialGradient>
+    <style>
+      .orbit { transform-origin: 210px 112px; animation: orbit 30s linear infinite; }
+      .orbit-reverse { animation-direction: reverse; }
+      .diamond { animation: float 7s ease-in-out infinite alternate; }
+      .star { transform-origin: 210px 112px; animation: pulse 5s ease-in-out infinite; }
+      @keyframes orbit { to { transform: rotate(360deg); } }
+      @keyframes float { from { transform: translateY(-1.5px); } to { transform: translateY(1.5px); } }
+      @keyframes pulse { 0%, 100% { opacity: .78; } 50% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { .orbit, .diamond, .star { animation: none; } }
+    </style>
+  </defs>
+  <circle cx="210" cy="112" r="94" fill="url(#glow)"/>
+  <g class="orbit"><ellipse cx="210" cy="112" rx="103" ry="43" transform="rotate(-28 210 112)" stroke="url(#accent)" stroke-width="1" opacity=".37"/></g>
+  <g class="orbit orbit-reverse"><ellipse cx="210" cy="112" rx="103" ry="43" transform="rotate(28 210 112)" stroke="url(#accent)" stroke-width="1" opacity=".37"/></g>
+  <g class="diamond">
+    <rect x="180" y="82" width="60" height="60" rx="13" transform="translate(0 3) rotate(45 210 112)" fill="#cbbec5" opacity=".12"/>
+    <rect x="180" y="82" width="60" height="60" rx="13" transform="rotate(45 210 112)" fill="#fff" stroke="#e7dce2" stroke-width="1"/>
+    <path class="star" d="M210 98c1.5 8.1 4 10.6 12 14-8 3.4-10.5 5.9-12 14-1.5-8.1-4-10.6-12-14 8-3.4 10.5-5.9 12-14Z" fill="url(#accent)"/>
+  </g>
+  <text x="210" y="245" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="600" letter-spacing="2.3" fill="#716a70">IDEAS <tspan fill="#d54491">→</tspan> SOFTWARE</text>
+</svg>
