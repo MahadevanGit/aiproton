@@ -51,11 +51,14 @@ if (form) {
     if (button.disabled) return;
     button.disabled = true;
     button.textContent = 'Sending…';
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 30000);
     try {
       const response = await fetch(form.action, {
-        method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' }
+        method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' },
+        signal: controller.signal
       });
-      if (response.ok) {
+      if (response.ok && (response.headers.get('content-type') || '').toLowerCase().includes('application/json')) {
         showSnackbar('Thank you! Your message has been sent.', 'success');
         form.reset();
       } else {
@@ -64,6 +67,7 @@ if (form) {
     } catch {
       showSnackbar('Your message could not be sent. Please try again.', 'error');
     } finally {
+      clearTimeout(timeout);
       button.disabled = false;
       button.textContent = 'Send Message →';
     }
