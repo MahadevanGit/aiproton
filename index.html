@@ -11,7 +11,8 @@
     (() => {
       const started = Date.now();
       let timer;
-      const clear = () => { clearTimeout(timer); document.documentElement.classList.remove('page-initializing'); };
+      const clear = () => { clearTimeout(timer); clearTimeout(watchdog); document.documentElement.classList.remove('page-initializing'); };
+      const watchdog = setTimeout(clear, 10000);
       const ready = () => { clearTimeout(timer); timer = setTimeout(clear, Math.max(0, 500 - (Date.now() - started))); };
       document.documentElement.classList.add('page-initializing');
       document.addEventListener('DOMContentLoaded', ready, { once: true });
@@ -23,7 +24,7 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=aip">
   <link rel="alternate icon" href="/favicon.ico?v=aip">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=aip">
-  <link rel="stylesheet" href="/style.css?v=glass-illustrations">
+  <link rel="stylesheet" href="/style.css?v=content-loader">
 </head>
 
 <body>
@@ -96,7 +97,7 @@
   </div>
 
   <footer class="site-footer"><div class="footer-inner"><div><strong>AI PROTON PTE. LTD.</strong><br><a href="mailto:admin@aiproton.net">admin@aiproton.net</a></div><nav aria-label="Footer navigation"><a href="/#about">About</a><a href="/#services">Services</a><a href="/#products">Products</a><a href="/contact/">Contact</a></nav><p>© 26 Feb 2018 – <span data-year></span> AI PROTON PTE. LTD.</p></div></footer>
-  <script src="/script.js?v=glass-illustrations"></script>
+  <script src="/script.js?v=loader-reveal-2"></script>
 </body>
 
 </html>
