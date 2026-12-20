@@ -98,3 +98,10 @@ body > .container,body > main,[data-tab-panels]{transition:opacity .15s ease}
 .tab-loading [data-tab-panels]{visibility:hidden;opacity:0}
 .global-loader,.page-initializing .global-loader,.global-loader.is-visible{transition:none}
 @media(prefers-reduced-motion:reduce){body > .container,body > main,[data-tab-panels]{transition:none}}
+
+/* Keep the shared navigation visible while scrolling. */
+.site-header{position:sticky;top:0;z-index:100}
+.brand .brand-name{font-size:16px}
+@media(max-width:700px){.brand .brand-name{font-size:12px}}
+.company-strip{grid-template-columns:1fr auto}
+@media(max-width:900px){.company-strip{display:none}}
