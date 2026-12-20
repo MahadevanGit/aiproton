@@ -10,7 +10,8 @@
     (() => {
       const started = Date.now();
       let timer;
-      const clear = () => { clearTimeout(timer); document.documentElement.classList.remove('page-initializing'); };
+      const clear = () => { clearTimeout(timer); clearTimeout(watchdog); document.documentElement.classList.remove('page-initializing'); };
+      const watchdog = setTimeout(clear, 10000);
       const ready = () => { clearTimeout(timer); timer = setTimeout(clear, Math.max(0, 500 - (Date.now() - started))); };
       document.documentElement.classList.add('page-initializing');
       document.addEventListener('DOMContentLoaded', ready, { once: true });
@@ -22,7 +23,7 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=aip">
   <link rel="alternate icon" href="/favicon.ico?v=aip">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=aip">
-  <link rel="stylesheet" href="/style.css?v=glass-illustrations">
+  <link rel="stylesheet" href="/style.css?v=content-loader">
 </head>
 <body>
   <div class="global-loader" id="global-loader" aria-hidden="true"><span class="global-loader-spinner"></span></div>
@@ -65,6 +66,6 @@
     <span class="snackbar-message" role="status" aria-live="polite" aria-atomic="true"></span>
     <button class="snackbar-close" type="button" aria-label="Dismiss notification">×</button>
   </div>
-  <script src="/script.js?v=formbold"></script>
+  <script src="/script.js?v=loader-reveal-2"></script>
 </body>
 </html>

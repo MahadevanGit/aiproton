@@ -120,12 +120,9 @@ if (panelContainer) {
   function show(name, animate = true) {
     if (pendingTab === name) return;
     clearTimeout(transitionTimer);
-    setLoader(false);
+    setLoader(false, true);
+    document.documentElement.classList.remove('tab-loading');
     pendingTab = null;
-    if (animate && current !== null && current !== name && !reducedMotion.matches) {
-      setLoader(true, false, 300);
-    }
-    const previous = panels.find((panel) => !panel.hidden && panel.dataset.panel === current);
     panels.forEach((panel) => panel.classList.remove('is-leaving'));
     const apply = () => {
       panels.forEach((panel) => { panel.hidden = panel.dataset.panel !== name; });
@@ -136,12 +133,14 @@ if (panelContainer) {
       });
       current = name;
       pendingTab = null;
-      setLoader(false);
+      setLoader(false, true);
+      document.documentElement.classList.remove('tab-loading');
     };
-    if (animate && previous && current !== name && !reducedMotion.matches) {
-      previous.classList.add('is-leaving');
+    if (animate && current !== null && current !== name && !reducedMotion.matches) {
+      document.documentElement.classList.add('tab-loading');
+      setLoader(true, false, 300);
       pendingTab = name;
-      transitionTimer = setTimeout(() => { previous.classList.remove('is-leaving'); apply(); }, 120);
+      transitionTimer = setTimeout(apply, 300);
     } else apply();
   }
   function select(name) {
@@ -170,6 +169,12 @@ if (panelContainer) {
   });
   window.addEventListener('popstate', () => show(fromHash()));
   window.addEventListener('hashchange', () => show(fromHash()));
+  window.addEventListener('pageshow', (event) => {
+    if (!event.persisted) return;
+    clearTimeout(transitionTimer);
+    pendingTab = null;
+    show(fromHash(), false);
+  });
   show(fromHash(), false);
 }
 
@@ -179,6 +184,7 @@ if (globalLoader) {
   function clearNavigationLoader() {
     clearTimeout(navigationTimeout);
     setLoader(false, true);
+    document.documentElement.classList.remove('page-navigating');
   }
   document.addEventListener('click', (event) => {
     const link = event.target.closest('a[href]');
@@ -186,6 +192,7 @@ if (globalLoader) {
     const destination = new URL(link.href, location.href);
     if (destination.origin !== location.origin || destination.pathname === location.pathname || !['/', '/contact/'].includes(destination.pathname)) return;
     clearNavigationLoader();
+    document.documentElement.classList.add('page-navigating');
     setLoader(true);
     navigationTimeout = setTimeout(clearNavigationLoader, 10000);
   });
