@@ -44,11 +44,21 @@ const showSnackbar = createSnackbar(snackbar);
 
 const form = document.getElementById('contact-form');
 if (form) {
+  // Cloudflare's public test key is used only on local development hosts.
+  if (['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname)) {
+    const widget = form.querySelector('.cf-turnstile');
+    if (widget) widget.dataset.sitekey = '1x00000000000000000000AA';
+  }
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (!form.reportValidity()) return;
     const button = form.querySelector('button[type="submit"]');
     if (button.disabled) return;
+    const token = form.querySelector('[name="cf-turnstile-response"]');
+    if (!token || !token.value) {
+      showSnackbar('Please complete the security check and try again.', 'error');
+      return;
+    }
     button.disabled = true;
     button.textContent = 'Sending…';
     const controller = new AbortController();
@@ -70,6 +80,9 @@ if (form) {
       clearTimeout(timeout);
       button.disabled = false;
       button.textContent = 'Send Message →';
+      if (window.turnstile && typeof window.turnstile.reset === 'function') {
+        try { window.turnstile.reset(); } catch (_) { /* The visitor can reload to retry. */ }
+      }
     }
   });
 }
