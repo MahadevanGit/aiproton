@@ -23,7 +23,7 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=aip">
   <link rel="alternate icon" href="/favicon.ico?v=aip">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=aip">
-  <link rel="stylesheet" href="/style.css?v=about-info">
+  <link rel="stylesheet" href="/style.css?v=turnstile-spacing">
 </head>
 <body>
   <div class="global-loader" id="global-loader" aria-hidden="true"><span class="global-loader-spinner"></span></div>
@@ -56,6 +56,7 @@
         <div class="form-row"><div><label for="email">Email Address *</label><input id="email" name="email" type="email" autocomplete="email" required></div><div><label for="phone">Phone Number</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div></div>
         <label for="inquiry">Inquiry Type *</label><select id="inquiry" name="inquiry_type" required><option value="">Select an inquiry type</option><option>General Inquiry</option><option>Software Consultancy</option><option>Product Development</option><option>Business Partnership</option><option>Technical Support</option><option>Other</option></select>
         <label for="message">Message *</label><textarea id="message" name="message" rows="6" required></textarea>
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAAHFxwBVDPl502MbW" data-size="flexible" data-theme="auto"></div>
         <button type="submit">Send Message <span aria-hidden="true">→</span></button>
       </form>
     </section>
@@ -66,6 +67,7 @@
     <span class="snackbar-message" role="status" aria-live="polite" aria-atomic="true"></span>
     <button class="snackbar-close" type="button" aria-label="Dismiss notification">×</button>
   </div>
-  <script src="/script.js?v=loader-reveal-2"></script>
+  <script src="/script.js?v=turnstile-local"></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </body>
 </html>
